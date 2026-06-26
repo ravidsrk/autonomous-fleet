@@ -1,10 +1,10 @@
 # first-substrate-progress (adversarial-review-and-fix on main, 2026-06-26)
 
-PHASE: PLAN
+PHASE: DONE
 MISSION: adversarial-review-and-fix   REPO: autonomous-fleet   BASE: main
-REVIEW_DOC: (pending — operator run will freeze under docs/first-substrate-review.md)
+REVIEW_DOC: docs/first-substrate-review.md
 COORDINATOR: grok headless via run-mission-headless.sh
-RUN_ARCHIVE: (pending — .fleet/runs/<run_id>/)
+RUN_ARCHIVE: .fleet/runs/20260626T200255Z-adversarial-review-and-fix-8358f1/
 
 ## SCOPE (frozen at kickoff)
 
@@ -21,9 +21,17 @@ Out of scope: new missions, doctrine rewrites, Starlight site, external repos.
 
 Pending — coordinator fills frozen units after Phase 0 review.
 
+## CLOSE-INDEX
+
+| ID | Lane | State |
+|----|------|-------|
+| F-001 | A | CLOSED via dogfood/first-substrate-run |
+| F-002 | A | CLOSED via dogfood/first-substrate-run |
+
 ## TASK ROWS
 
-(none yet)
+TASK fix-F-001 | FILES=scripts/lib/fleet_run.py,tests/test_headless_trace.py | CODED=t REVIEWED=t MERGED=t
+TASK fix-F-002 | FILES=scripts/validate-first-substrate-archive.sh | CODED=t REVIEWED=t MERGED=t
 
 ## DISCIPLINES
 

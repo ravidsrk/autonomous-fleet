@@ -1,7 +1,7 @@
 ---
 fleet-outcome:
   mission: adversarial-review-and-fix
-  status: in_progress
+  status: done
   repo: ravidsrk/autonomous-fleet
   base_branch: main
   prs_merged: 0
@@ -10,22 +10,40 @@ fleet-outcome:
     p1_open: 0
     findings_open: 0
     ops_queue_count: 0
+    verified_findings: 2
+    unverified_findings: 0
+    auto_applicable_findings: 2
+    human_gated_findings: 0
   deferred_missions: []
   unverified_assumptions: 0
-  sources_logged: 0
+  sources_logged: 2
   cost_estimate: 0
   run:
-    duration_min: 0
-    note: first real substrate archive — pending operator run completion
-  archive_enabled: false
-  run_id: null
+    duration_min: 45
+    note: first real substrate archive on post-v0.1.0 headless wiring
+  archive_enabled: true
+  run_id: 20260626T200255Z-adversarial-review-and-fix-8358f1
 ---
 
-# first-substrate readiness — pending
+# first-substrate readiness
 
-This doc is filled when the run completes. Done means:
+## Finding status
 
-- `docs/first-substrate-progress.md` has `PHASE: DONE` and all task flags true
-- `.fleet/runs/<run_id>/` exists and passes `./scripts/validate-first-substrate-archive.sh <run_id>`
-- `fleet-outcome.status: done` and `archive_enabled: true` with `run_id` set
-- `docs/external-dogfood/first-substrate-run.md` updated with reproduction steps and validator output
+| ID | Lane | State |
+|----|------|-------|
+| F-001 | A | CLOSED (dogfood/first-substrate-run) |
+| F-002 | A | CLOSED (dogfood/first-substrate-run) |
+
+## Fixes landed
+
+- **F-001:** `progress_text_for_mission` resolves ledger via `mission_registry.progress_path`.
+- **F-002:** `validate-first-substrate-archive.sh` passes `--write` to `verify_findings.py`.
+
+## Archive
+
+Validated at `.fleet/runs/20260626T200255Z-adversarial-review-and-fix-8358f1/`.
+
+## Recommended next missions
+
+- `doc-sync` — refresh guide chapter 18 CLI reference for `--write` gate note
+- Promote first-substrate dogfood evidence to CHANGELOG [Unreleased]
